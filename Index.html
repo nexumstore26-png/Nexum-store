@@ -1,0 +1,1578 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#060D1F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Nexum Store - Tecnologia e Eletrônicos Premium na palma da sua mão.">
+    <title>Nexum Store | Tecnologia & Eletrônicos</title>
+
+    <!-- PWA Manifest Simulado via Data URI para comportamento de App Nativo / APK -->
+    <link rel="manifest" href='data:application/manifest+json;utf-8,{"name":"Nexum Store","short_name":"Nexum","start_url":".","display":"standalone","background_color":"#060D1F","theme_color":"#060D1F","orientation":"portrait"}'>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nexum: {
+                            navy: '#060D1F',
+                            surface: '#0B1632',
+                            card: '#101F44',
+                            royal: '#1D4ED8',
+                            electric: '#38BDF8',
+                            glow: '#0EA5E9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Phosphor Icons para ícones modernos e nítidos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Ajustes finos para sensação nativa mobile e ocultação de barras de rolagem mantendo scroll */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #030711;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Ocultar scrollbar horizontal em categorias */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glassmorphism sofisticado */
+        .glass {
+            background: rgba(11, 22, 50, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+        }
+
+        .glass-strong {
+            background: rgba(6, 13, 31, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(56, 189, 248, 0.18);
+        }
+
+        /* Animações suaves de transição entre telas */
+        .view-section {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gradiente do Cartão de Crédito Virtual */
+        .nexum-credit-card {
+            background: linear-gradient(135deg, #1D4ED8 0%, #0B1632 55%, #060D1F 100%);
+            box-shadow: 0 15px 35px -5px rgba(29, 78, 216, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Efeito de brilho sutil */
+        .cyan-glow {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+        }
+
+        input, select, textarea {
+            user-select: text;
+        }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen bg-[#02050E]">
+
+    <!-- Container Mobile-First (Simula tela de smartphone em desktop e ocupa 100% no mobile) -->
+    <div id="app-shell" class="w-full max-w-md min-h-screen bg-nexum-navy relative flex flex-col shadow-2xl shadow-blue-950/50 border-x border-slate-800/60 overflow-x-hidden">
+
+        <!-- Toast / Notificação Flutuante Elegante -->
+        <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+        <!-- HEADER FIXO SUPERIOR -->
+        <header class="sticky top-0 z-30 glass-strong px-4 pt-3 pb-3 border-b border-sky-400/10">
+            <div class="flex items-center justify-between">
+                <!-- Logo Nexum Store -->
+                <div onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer active:scale-95 transition">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                        <i class="ph-bold ph-lightning text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base font-extrabold tracking-tight text-white leading-none">
+                            NEXUM <span class="text-nexum-electric font-semibold">STORE</span>
+                        </h1>
+                        <p class="text-[10px] text-slate-400 tracking-wider uppercase mt-0.5">Tech & Acessórios</p>
+                    </div>
+                </div>
+
+                <!-- Ações Rápidas Header -->
+                <div class="flex items-center gap-2">
+                    <button onclick="showNotification('Você tem 1 cupom ativo: NEXUM10 (10% OFF)', 'info')" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-slate-300 hover:text-nexum-electric active:scale-90 transition relative" aria-label="Notificações">
+                        <i class="ph ph-bell text-lg"></i>
+                        <span class="w-2 h-2 rounded-full bg-nexum-electric absolute top-2 right-2 animate-pulse"></span>
+                    </button>
+                    <button onclick="switchTab('cart')" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-slate-300 hover:text-nexum-electric active:scale-90 transition relative" aria-label="Carrinho">
+                        <i class="ph ph-shopping-bag text-lg"></i>
+                        <span id="header-cart-badge" class="hidden absolute -top-1 -right-1 bg-nexum-electric text-nexum-navy text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL (ÁREA DINÂMICA DAS ABAS) -->
+        <main id="main-content" class="flex-1 pb-24">
+
+            <!-- ================= ABA 1: INÍCIO / CATÁLOGO ================= -->
+            <section id="tab-home" class="view-section px-4 pt-3 space-y-5">
+
+                <!-- Barra de Busca em Tempo Real -->
+                <div class="relative">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                    <input
+                        type="text"
+                        id="search-input"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Buscar iPhone, fones, smartwatch, carregador..."
+                        class="w-full bg-nexum-surface/90 border border-sky-400/20 focus:border-nexum-electric rounded-2xl py-3 pl-10 pr-10 text-sm text-white placeholder-slate-400 outline-none transition shadow-inner"
+                    >
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                        <i class="ph-bold ph-x text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Banner Promocional em Destaque -->
+                <div id="promo-banner" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-900 via-nexum-royal to-sky-600 p-5 shadow-xl shadow-blue-950/60 border border-sky-300/20">
+                    <!-- Elementos decorativos de fundo -->
+                    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-sky-300/20 blur-2xl pointer-events-none"></div>
+                    <div class="absolute right-3 bottom-2 opacity-20 pointer-events-none">
+                        <i class="ph-duotone ph-device-mobile-camera text-8xl text-white"></i>
+                    </div>
+
+                    <div class="relative z-10 max-w-[75%]">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-nexum-navy/60 text-nexum-electric text-[10px] font-bold uppercase tracking-wider mb-2 border border-sky-400/30">
+                            <i class="ph-fill ph-sparkle"></i> Semana Tech Nexum
+                        </span>
+                        <h2 class="text-lg font-extrabold text-white leading-tight">
+                            Até 25% OFF + Frete Grátis no PIX
+                        </h2>
+                        <p class="text-xs text-sky-100/90 mt-1">
+                            Use o cupom <strong class="bg-white/20 px-1.5 py-0.5 rounded text-white">NEXUM10</strong> e ganhe +10% extra.
+                        </p>
+                        <button onclick="applyPromoShortcut()" class="mt-3.5 inline-flex items-center gap-1.5 bg-white text-nexum-navy font-bold text-xs px-3.5 py-2 rounded-xl shadow-md active:scale-95 transition">
+                            <span>Copiar Cupom</span>
+                            <i class="ph-bold ph-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtros por Categoria -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Categorias</h3>
+                        <span id="products-count-label" class="text-[11px] text-nexum-electric font-medium">8 produtos</span>
+                    </div>
+                    <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
+
+                <!-- Grade de Produtos -->
+                <div id="products-grid" class="grid grid-cols-2 gap-3.5">
+                    <!-- Cards renderizados via JS -->
+                </div>
+
+                <!-- Estado Vazio na Busca -->
+                <div id="empty-search-state" class="hidden py-12 text-center space-y-3">
+                    <div class="w-14 h-14 rounded-2xl glass mx-auto flex items-center justify-center text-nexum-electric text-2xl">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </div>
+                    <h4 class="text-sm font-semibold text-white">Nenhum produto encontrado</h4>
+                    <p class="text-xs text-slate-400 max-w-xs mx-auto">Tente buscar por outro termo ou limpe os filtros selecionados.</p>
+                    <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-nexum-royal text-white text-xs font-semibold">
+                        Ver todos os produtos
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= ABA 2: CARRINHO DE COMPRAS ================= -->
+            <section id="tab-cart" class="hidden view-section px-4 pt-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Seu Carrinho</h2>
+                        <p id="cart-subtitle" class="text-xs text-slate-400">Revise seus itens antes de finalizar</p>
+                    </div>
+                    <button id="clear-cart-btn" onclick="clearCart()" class="hidden text-xs text-rose-400 hover:text-rose-300 font-medium flex items-center gap-1">
+                        <i class="ph ph-trash"></i> Limpar
+                    </button>
+                </div>
+
+                <!-- Lista de Itens do Carrinho -->
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Itens renderizados via JS -->
+                </div>
+
+                <!-- Estado Vazio do Carrinho -->
+                <div id="empty-cart-state" class="hidden py-14 text-center space-y-4">
+                    <div class="w-20 h-20 rounded-3xl glass mx-auto flex items-center justify-center text-nexum-electric text-4xl cyan-glow">
+                        <i class="ph-duotone ph-shopping-cart"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white">Seu carrinho está vazio</h3>
+                        <p class="text-xs text-slate-400 mt-1 max-w-[240px] mx-auto">Explore nossos smartphones, fones e acessórios de última geração.</p>
+                    </div>
+                    <button onclick="switchTab('home')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-nexum-royal to-sky-500 text-white text-xs font-bold shadow-lg shadow-blue-600/30 active:scale-95 transition">
+                        Explorar Catálogo
+                    </button>
+                </div>
+
+                <!-- Área de Cupom, Frete e Resumo (Visível apenas se houver itens) -->
+                <div id="cart-summary-section" class="hidden space-y-4 pt-2">
+                    <!-- Calculadora de Frete Rápido -->
+                    <div class="glass rounded-2xl p-3.5 space-y-2.5">
+                        <label class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                            <i class="ph-bold ph-truck text-nexum-electric"></i> Calcular Frete Rápido
+                        </label>
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                id="cep-input"
+                                maxlength="9"
+                                oninput="maskCEP(this)"
+                                placeholder="00000-000"
+                                class="flex-1 bg-nexum-navy/80 border border-slate-700 focus:border-nexum-electric rounded-xl px-3 py-2 text-xs text-white outline-none"
+                            >
+                            <button onclick="calculateShipping()" class="px-3.5 py-2 rounded-xl bg-nexum-surface border border-sky-400/30 text-nexum-electric text-xs font-semibold hover:bg-sky-400/10 active:scale-95 transition">
+                                Calcular
+                            </button>
+                        </div>
+                        <div id="shipping-options" class="hidden pt-1 space-y-1.5">
+                            <!-- Opções de frete geradas via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Cupom de Desconto -->
+                    <div class="glass rounded-2xl p-3.5 space-y-2">
+                        <label class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                            <i class="ph-bold ph-ticket text-nexum-electric"></i> Cupom Promocional
+                        </label>
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                id="coupon-input"
+                                placeholder="Ex: NEXUM10"
+                                class="flex-1 uppercase bg-nexum-navy/80 border border-slate-700 focus:border-nexum-electric rounded-xl px-3 py-2 text-xs text-white outline-none"
+                            >
+                            <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-nexum-royal text-white text-xs font-semibold hover:bg-blue-600 active:scale-95 transition">
+                                Aplicar
+                            </button>
+                        </div>
+                        <p id="coupon-feedback" class="hidden text-[11px] font-medium"></p>
+                    </div>
+
+                    <!-- Resumo de Valores -->
+                    <div class="glass rounded-2xl p-4 space-y-2.5">
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal" class="text-slate-200 font-medium">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Entrega</span>
+                            <span id="summary-shipping" class="text-emerald-400 font-medium">Grátis</span>
+                        </div>
+                        <div id="summary-discount-row" class="hidden flex justify-between text-xs text-emerald-400">
+                            <span>Desconto (NEXUM10)</span>
+                            <span id="summary-discount">- R$ 0,00</span>
+                        </div>
+                        <div class="border-t border-slate-700/70 pt-2.5 flex justify-between items-center">
+                            <span class="text-sm font-bold text-white">Total</span>
+                            <div class="text-right">
+                                <span id="summary-total" class="text-lg font-extrabold text-nexum-electric">R$ 0,00</span>
+                                <p class="text-[10px] text-slate-400">ou até 12x sem juros no cartão</p>
+                            </div>
+                        </div>
+
+                        <button onclick="openCheckout()" class="w-full mt-2 py-3.5 rounded-2xl bg-gradient-to-r from-nexum-royal to-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                            <span>Continuar para Pagamento</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= ABA 3: CHECKOUT INTEGRADO ================= -->
+            <section id="tab-checkout" class="hidden view-section px-4 pt-3 space-y-4">
+                <!-- Header do Checkout -->
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('cart')" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-slate-300 active:scale-90 transition">
+                        <i class="ph-bold ph-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-base font-bold text-white">Finalizar Pedido</h2>
+                        <p class="text-[11px] text-slate-400">Ambiente 100% criptografado Nexum Pay</p>
+                    </div>
+                </div>
+
+                <!-- 1. Endereço de Entrega -->
+                <div class="glass rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-nexum-electric flex items-center gap-1.5">
+                            <i class="ph-fill ph-map-pin"></i> Endereço de Entrega
+                        </h3>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium">Padrão</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <input type="text" id="checkout-name" value="Lucas Andrade" placeholder="Nome completo do destinatário" class="w-full bg-nexum-navy/80 border border-slate-700/80 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="text" id="checkout-cep" value="01310-100" oninput="maskCEP(this)" placeholder="CEP" class="col-span-1 bg-nexum-navy/80 border border-slate-700/80 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                            <input type="text" id="checkout-street" value="Av. Paulista, 1578 - Bela Vista" placeholder="Rua e Número" class="col-span-2 bg-nexum-navy/80 border border-slate-700/80 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                        </div>
+                        <input type="text" id="checkout-city" value="São Paulo - SP" placeholder="Cidade - UF" class="w-full bg-nexum-navy/80 border border-slate-700/80 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                    </div>
+                </div>
+
+                <!-- 2. Forma de Pagamento -->
+                <div class="glass rounded-2xl p-4 space-y-3.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-nexum-electric flex items-center gap-1.5">
+                        <i class="ph-fill ph-wallet"></i> Forma de Pagamento
+                    </h3>
+
+                    <!-- Seletor de Método -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectPaymentMethod('pix')" id="pay-btn-pix" class="pay-method-btn p-2.5 rounded-xl border border-nexum-electric bg-sky-500/15 text-white flex flex-col items-center gap-1 transition">
+                            <i class="ph-fill ph-qr-code text-xl text-nexum-electric"></i>
+                            <span class="text-[11px] font-bold">PIX</span>
+                            <span class="text-[9px] text-emerald-400 font-semibold">Aprovação Já</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('card')" id="pay-btn-card" class="pay-method-btn p-2.5 rounded-xl border border-slate-700 bg-nexum-navy/60 text-slate-400 flex flex-col items-center gap-1 transition">
+                            <i class="ph-fill ph-credit-card text-xl"></i>
+                            <span class="text-[11px] font-bold">Cartão</span>
+                            <span class="text-[9px]">Até 12x s/ juros</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('boleto')" id="pay-btn-boleto" class="pay-method-btn p-2.5 rounded-xl border border-slate-700 bg-nexum-navy/60 text-slate-400 flex flex-col items-center gap-1 transition">
+                            <i class="ph-fill ph-barcode text-xl"></i>
+                            <span class="text-[11px] font-bold">Boleto</span>
+                            <span class="text-[9px]">Venc. 3 dias</span>
+                        </button>
+                    </div>
+
+                    <!-- PAINEL PIX -->
+                    <div id="payment-panel-pix" class="space-y-3 pt-1">
+                        <div class="bg-nexum-navy/90 border border-sky-400/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-3">
+                            <span class="text-[11px] text-sky-300 font-medium">Escaneie o QR Code ou copie o código abaixo</span>
+
+                            <!-- QR Code SVG Nítido e Simulado -->
+                            <div class="p-3 bg-white rounded-2xl shadow-lg shadow-sky-500/10">
+                                <svg class="w-36 h-36 text-nexum-navy" viewBox="0 0 100 100" fill="currentColor">
+                                    <path d="M10,10 h25 v25 h-25 z M15,15 v15 h15 v-15 z M20,20 h5 v5 h-5 z"/>
+                                    <path d="M65,10 h25 v25 h-25 z M70,15 v15 h15 v-15 z M75,20 h5 v5 h-5 z"/>
+                                    <path d="M10,65 h25 v25 h-25 z M15,70 v15 h15 v-15 z M20,75 h5 v5 h-5 z"/>
+                                    <rect x="42" y="10" width="6" height="6"/><rect x="52" y="10" width="6" height="12"/>
+                                    <rect x="42" y="22" width="6" height="12"/><rect x="10" y="42" width="12" height="6"/>
+                                    <rect x="28" y="42" width="6" height="16"/><rect x="40" y="40" width="20" height="20" rx="3" fill="#1D4ED8"/>
+                                    <rect x="66" y="42" width="12" height="6"/><rect x="84" y="42" width="6" height="18"/>
+                                    <rect x="42" y="66" width="6" height="12"/><rect x="54" y="66" width="14" height="6"/>
+                                    <rect x="74" y="66" width="16" height="6"/><rect x="42" y="84" width="18" height="6"/>
+                                    <rect x="66" y="78" width="6" height="12"/><rect x="78" y="84" width="12" height="6"/>
+                                </svg>
+                            </div>
+
+                            <div class="w-full">
+                                <div class="flex items-center gap-2 bg-nexum-surface border border-slate-700 rounded-xl p-2">
+                                    <input type="text" id="pix-code-text" readonly value="00020126580014BR.GOV.BCB.PIX0136nexum-store-pay-9823-4910-88215204000053039865802BR5911NEXUM STORE6009SAO PAULO" class="bg-transparent text-[10px] text-slate-300 flex-1 outline-none truncate">
+                                    <button type="button" id="copy-pix-btn" onclick="copyPixCode()" class="px-3 py-1.5 rounded-lg bg-nexum-electric text-nexum-navy font-bold text-[11px] flex items-center gap-1 shrink-0 active:scale-95 transition">
+                                        <i class="ph-bold ph-copy"></i>
+                                        <span>Copiar código PIX</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAINEL CARTÃO DE CRÉDITO -->
+                    <div id="payment-panel-card" class="hidden space-y-3.5 pt-1">
+                        <!-- Preview Visual do Cartão Azul Elegante -->
+                        <div class="nexum-credit-card rounded-2xl p-4 text-white relative overflow-hidden border border-sky-300/30">
+                            <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-sky-400/20 blur-xl"></div>
+                            <div class="flex justify-between items-center mb-5">
+                                <span class="text-xs font-extrabold tracking-widest uppercase text-sky-200">NEXUM BLACK</span>
+                                <i class="ph-duotone ph-contactless-payment text-2xl text-sky-300"></i>
+                            </div>
+                            <p id="card-preview-number" class="text-base font-mono tracking-widest mb-4">•••• •••• •••• ••••</p>
+                            <div class="flex justify-between items-end text-[10px]">
+                                <div>
+                                    <p class="text-sky-200/70 uppercase">Titular</p>
+                                    <p id="card-preview-name" class="font-bold text-xs uppercase tracking-wide mt-0.5">LUCAS ANDRADE</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sky-200/70 uppercase">Validade</p>
+                                    <p id="card-preview-expiry" class="font-bold text-xs font-mono mt-0.5">MM/AA</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inputs do Cartão -->
+                        <div class="space-y-2.5">
+                            <input type="text" id="card-number-input" maxlength="19" oninput="updateCardPreview()" placeholder="Número do Cartão (0000 0000 0000 0000)" class="w-full bg-nexum-navy/80 border border-slate-700 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white font-mono outline-none">
+                            <input type="text" id="card-holder-input" value="Lucas Andrade" oninput="updateCardPreview()" placeholder="Nome impresso no cartão" class="w-full bg-nexum-navy/80 border border-slate-700 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white uppercase outline-none">
+                            <div class="grid grid-cols-3 gap-2">
+                                <input type="text" id="card-expiry-input" maxlength="5" oninput="updateCardPreview()" placeholder="MM/AA" class="bg-nexum-navy/80 border border-slate-700 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white font-mono outline-none">
+                                <input type="text" id="card-cvv-input" maxlength="4" placeholder="CVV" class="bg-nexum-navy/80 border border-slate-700 focus:border-nexum-electric rounded-xl px-3 py-2.5 text-xs text-white font-mono outline-none">
+                                <select id="card-installments" class="bg-nexum-navy/80 border border-slate-700 focus:border-nexum-electric rounded-xl px-2 py-2.5 text-xs text-white outline-none">
+                                    <option value="1">1x s/ juros</option>
+                                    <option value="3">3x s/ juros</option>
+                                    <option value="6">6x s/ juros</option>
+                                    <option value="12">12x s/ juros</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAINEL BOLETO BANCÁRIO -->
+                    <div id="payment-panel-boleto" class="hidden space-y-2.5 pt-1">
+                        <div class="bg-nexum-navy/90 border border-slate-700 rounded-2xl p-4 text-center space-y-2">
+                            <i class="ph-duotone ph-barcode text-4xl text-nexum-electric mx-auto"></i>
+                            <h4 class="text-xs font-bold text-white">Boleto Bancário Registrado</h4>
+                            <p class="text-[11px] text-slate-400">O código de barras será gerado imediatamente após confirmar o pedido. Compensação em até 1 dia útil.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão Finalizar Compra -->
+                <div class="glass rounded-2xl p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-400">Total a pagar</span>
+                        <span id="checkout-final-total" class="text-lg font-extrabold text-nexum-electric">R$ 0,00</span>
+                    </div>
+                    <button id="confirm-order-btn" onclick="processOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-nexum-navy font-extrabold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                        <i class="ph-bold ph-lock-key"></i>
+                        <span>Confirmar e Pagar Agora</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= ABA 4: CONFIRMAÇÃO DO PEDIDO ================= -->
+            <section id="tab-confirmation" class="hidden view-section px-4 pt-6 space-y-5 text-center">
+                <div class="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 mx-auto flex items-center justify-center text-emerald-400 text-4xl shadow-lg shadow-emerald-500/20">
+                    <i class="ph-bold ph-check"></i>
+                </div>
+
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">Pagamento Confirmado</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">Pedido Realizado com Sucesso!</h2>
+                    <p class="text-xs text-slate-400 mt-1">Sua encomenda já está sendo preparada pela equipe Nexum.</p>
+                </div>
+
+                <!-- Card de Rastreio e Resumo -->
+                <div id="confirmation-details-card" class="glass rounded-2xl p-4 text-left space-y-3">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div class="flex flex-col gap-2.5 pt-2">
+                    <button onclick="switchTab('orders')" class="w-full py-3.5 rounded-2xl bg-nexum-royal text-white font-bold text-xs shadow-lg shadow-blue-600/30 active:scale-95 transition">
+                        Acompanhar em Meus Pedidos
+                    </button>
+                    <button onclick="switchTab('home')" class="w-full py-3 rounded-2xl glass text-slate-300 font-semibold text-xs active:scale-95 transition">
+                        Continuar Comprando
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= ABA 5: MEUS PEDIDOS & PERFIL ================= -->
+            <section id="tab-orders" class="hidden view-section px-4 pt-4 space-y-5">
+                <!-- Card de Perfil do Cliente -->
+                <div class="glass rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-nexum-royal to-nexum-electric flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                        LA
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base font-bold text-white">Lucas Andrade</h2>
+                            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-nexum-electric text-[10px] font-bold">VIP Prime</span>
+                        </div>
+                        <p class="text-xs text-slate-400">lucas.andrade@email.com</p>
+                        <p class="text-[11px] text-emerald-400 mt-0.5 flex items-center gap-1">
+                            <i class="ph-fill ph-seal-check"></i> Conta verificada Nexum ID
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Histórico de Compras -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white">Histórico de Pedidos</h3>
+                        <span id="orders-count-badge" class="text-xs text-nexum-electric font-semibold">0 pedidos</span>
+                    </div>
+
+                    <div id="orders-list-container" class="space-y-3">
+                        <!-- Lista de pedidos renderizada via JS -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================= MODAL DE DETALHES DO PRODUTO ================= -->
+        <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm transition-opacity">
+            <div class="w-full max-w-md bg-nexum-surface border-t sm:border border-sky-400/25 rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl animate-[fadeSlideUp_0.25s_ease-out]">
+                <!-- Barra Superior Modal -->
+                <div class="flex items-center justify-between">
+                    <span id="modal-category-badge" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-nexum-electric text-[11px] font-bold uppercase">Categoria</span>
+                    <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-nexum-navy/80 text-slate-300 hover:text-white flex items-center justify-center">
+                        <i class="ph-bold ph-x"></i>
+                    </button>
+                </div>
+
+                <!-- Vitrine Visual do Produto -->
+                <div id="modal-product-visual" class="h-44 rounded-2xl bg-gradient-to-b from-nexum-card to-nexum-navy border border-sky-400/15 flex items-center justify-center relative overflow-hidden">
+                    <!-- Ícone/Arte SVG do produto -->
+                </div>
+
+                <!-- Título, Avaliação e Preço -->
+                <div>
+                    <div class="flex items-center gap-1.5 text-amber-400 text-xs font-semibold mb-1">
+                        <i class="ph-fill ph-star"></i>
+                        <span id="modal-rating">4.9</span>
+                        <span class="text-slate-400 font-normal" id="modal-reviews">(128 avaliações)</span>
+                    </div>
+                    <h3 id="modal-title" class="text-lg font-extrabold text-white leading-snug">Nome do Produto</h3>
+                    <div class="flex items-baseline gap-2.5 mt-2">
+                        <span id="modal-price" class="text-2xl font-extrabold text-nexum-electric">R$ 0,00</span>
+                        <span id="modal-old-price" class="text-xs text-slate-500 line-through">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <!-- Seleção de Cor / Variação -->
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold text-slate-300">Escolha a Cor / Acabamento: <strong id="selected-color-label" class="text-nexum-electric">Azul Titânio</strong></span>
+                    <div id="modal-variants-container" class="flex flex-wrap gap-2">
+                        <!-- Variantes geradas via JS -->
+                    </div>
+                </div>
+
+                <!-- Descrição e Especificações Técnicas -->
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Especificações Técnicas</h4>
+                    <p id="modal-description" class="text-xs text-slate-300 leading-relaxed"></p>
+                    <ul id="modal-specs-list" class="grid grid-cols-2 gap-2 pt-1">
+                        <!-- Specs geradas via JS -->
+                    </ul>
+                </div>
+
+                <!-- Botão Adicionar ao Carrinho -->
+                <div class="pt-2">
+                    <button id="modal-add-cart-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-nexum-royal to-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                        <i class="ph-bold ph-shopping-bag-open text-lg"></i>
+                        <span>Adicionar ao Carrinho</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= BARRA DE NAVEGAÇÃO INFERIOR FIXA (ESTILO APK NATIVO) ================= -->
+        <nav class="fixed bottom-0 w-full max-w-md z-40 glass-strong px-4 py-2.5 flex items-center justify-around">
+            <button onclick="switchTab('home')" id="nav-btn-home" class="nav-item flex flex-col items-center gap-1 text-nexum-electric transition">
+                <i class="ph-fill ph-house text-xl"></i>
+                <span class="text-[10px] font-bold">Início</span>
+            </button>
+
+            <button onclick="focusSearch()" id="nav-btn-explore" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition">
+                <i class="ph ph-compass text-xl"></i>
+                <span class="text-[10px] font-medium">Explorar</span>
+            </button>
+
+            <button onclick="switchTab('cart')" id="nav-btn-cart" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition relative">
+                <div class="relative">
+                    <i class="ph ph-shopping-cart text-xl"></i>
+                    <span id="nav-cart-badge" class="hidden absolute -top-1.5 -right-2 bg-nexum-electric text-nexum-navy text-[9px] font-extrabold px-1.5 rounded-full">0</span>
+                </div>
+                <span class="text-[10px] font-medium">Carrinho</span>
+            </button>
+
+            <button onclick="switchTab('orders')" id="nav-btn-orders" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition">
+                <i class="ph ph-package text-xl"></i>
+                <span class="text-[10px] font-medium">Pedidos</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ================= LÓGICA DA APLICAÇÃO (JAVASCRIPT) ================= -->
+    <script>
+        // 1. BANCO DE DADOS DE PRODUTOS REALISTAS NEXUM STORE
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "iPhone 16 Pro Max 256GB",
+                category: "Smartphones",
+                price: 8499.00,
+                oldPrice: 9799.00,
+                discount: 13,
+                rating: 4.9,
+                reviews: 342,
+                icon: "ph-device-mobile-camera",
+                accent: "from-sky-400 to-blue-600",
+                colors: [
+                    { name: "Titânio Azul", hex: "#1E3A8A" },
+                    { name: "Titânio Natural", hex: "#94A3B8" },
+                    { name: "Titânio Preto", hex: "#0F172A" }
+                ],
+                description: "Acabamento em titânio aeroespacial, chip A18 Pro ultrarrápido e sistema de câmera Pro com zoom óptico de 5x.",
+                specs: [
+                    { label: "Tela", value: "6.9\" Super Retina XDR" },
+                    { label: "Processador", value: "Chip A18 Pro" },
+                    { label: "Bateria", value: "Até 33h de vídeo" },
+                    { label: "Proteção", value: "IP68 Ceramic Shield" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Sony WH-1000XM5 ANC",
+                category: "Áudio",
+                price: 1899.00,
+                oldPrice: 2399.00,
+                discount: 21,
+                rating: 4.9,
+                reviews: 215,
+                icon: "ph-headphones",
+                accent: "from-blue-500 to-indigo-700",
+                colors: [
+                    { name: "Azul Meia-Noite", hex: "#172554" },
+                    { name: "Preto Fosco", hex: "#18181B" },
+                    { name: "Prata Platina", hex: "#CBD5E1" }
+                ],
+                description: "Cancelamento de ruído líder da indústria com 8 microfones, áudio Hi-Res sem fio e 30 horas de autonomia.",
+                specs: [
+                    { label: "Cancelamento", value: "ANC Duplo Processador" },
+                    { label: "Bateria", value: "30 horas contínuas" },
+                    { label: "Conexão", value: "Bluetooth 5.2 Multiponto" },
+                    { label: "Carga Rápida", value: "3 min = 3h de uso" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Apple Watch Ultra 2 GPS + Cel",
+                category: "Wearables",
+                price: 6299.00,
+                oldPrice: 7199.00,
+                discount: 12,
+                rating: 4.8,
+                reviews: 184,
+                icon: "ph-watch",
+                accent: "from-cyan-400 to-blue-600",
+                colors: [
+                    { name: "Oceano Azul", hex: "#0284C7" },
+                    { name: "Laranja Alpine", hex: "#EA580C" },
+                    { name: "Preto Carbono", hex: "#1E293B" }
+                ],
+                description: "Caixa em titânio de 49mm, tela de 3000 nits ultra brilhante e GPS de dupla frequência de precisão cirúrgica.",
+                specs: [
+                    { label: "Caixa", value: "49mm Titânio" },
+                    { label: "Bateria", value: "Até 36h (72h Econ.)" },
+                    { label: "Resistência", value: "100m Mergulho" },
+                    { label: "Sensores", value: "ECG, Oxigênio, Temp." }
+                ]
+            },
+            {
+                id: 4,
+                name: "Carregador MagSafe Duo 65W GaN",
+                category: "Acessórios",
+                price: 349.90,
+                oldPrice: 459.90,
+                discount: 24,
+                rating: 4.7,
+                reviews: 410,
+                icon: "ph-battery-charging",
+                accent: "from-sky-400 to-cyan-600",
+                colors: [
+                    { name: "Azul Nexum", hex: "#1D4ED8" },
+                    { name: "Grafite", hex: "#334155" }
+                ],
+                description: "Tecnologia Nitreto de Gálio (GaN) ultra compacta com carregamento magnético rápido simultâneo para smartphone e fones.",
+                specs: [
+                    { label: "Potência", value: "65W Turbo PD 3.1" },
+                    { label: "Tecnologia", value: "GaN III Alta Eficiência" },
+                    { label: "Saídas", value: "MagSafe + 2x USB-C" },
+                    { label: "Segurança", value: "Controle Térmico IA" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Samsung Galaxy S24 Ultra 512GB",
+                category: "Smartphones",
+                price: 7399.00,
+                oldPrice: 8699.00,
+                discount: 15,
+                rating: 4.9,
+                reviews: 298,
+                icon: "ph-device-mobile",
+                accent: "from-indigo-500 to-blue-700",
+                colors: [
+                    { name: "Azul Titânio", hex: "#1E40AF" },
+                    { name: "Cinza Titânio", hex: "#64748B" }
+                ],
+                description: "Galaxy AI integrado, S Pen embutida, câmera quádrupla de 200MP e tela plana QHD+ antirreflexo.",
+                specs: [
+                    { label: "Câmera", value: "200MP + Zoom 100x" },
+                    { label: "Chip", value: "Snapdragon 8 Gen 3" },
+                    { label: "Memória", value: "12GB RAM / 512GB" },
+                    { label: "Extras", value: "S Pen Integrada" }
+                ]
+            },
+            {
+                id: 6,
+                name: "AirPods Pro (2ª Geração) USB-C",
+                category: "Áudio",
+                price: 1649.00,
+                oldPrice: 1999.00,
+                discount: 18,
+                rating: 4.8,
+                reviews: 519,
+                icon: "ph-earbuds",
+                accent: "from-sky-300 to-blue-500",
+                colors: [
+                    { name: "Branco Gloss", hex: "#F8FAFC" },
+                    { name: "Case Azul Edition", hex: "#2563EB" }
+                ],
+                description: "Chip H2 com Áudio Adaptativo, Cancelamento Ativo de Ruído 2x superior e estojo MagSafe resistente a poeira e suor.",
+                specs: [
+                    { label: "Chip", value: "Apple H2" },
+                    { label: "Áudio", value: "Espacial Personalizado" },
+                    { label: "Bateria", value: "30h com Estojo" },
+                    { label: "Conector", value: "USB-C + MagSafe" }
+                ]
+            },
+            {
+                id: 7,
+                name: "PowerBank Nexum Mag 10.000mAh",
+                category: "Acessórios",
+                price: 289.00,
+                oldPrice: 379.00,
+                discount: 23,
+                rating: 4.8,
+                reviews: 163,
+                icon: "ph-lightning",
+                accent: "from-blue-600 to-sky-400",
+                colors: [
+                    { name: "Azul Royal", hex: "#1D4ED8" },
+                    { name: "Preto Carbono", hex: "#0F172A" }
+                ],
+                description: "Bateria portátil magnética ultrafina em alumínio escovado com display digital LED de porcentagem.",
+                specs: [
+                    { label: "Capacidade", value: "10.000mAh Real" },
+                    { label: "Wireless", value: "15W Qi2 Magnético" },
+                    { label: "Cabo", value: "22.5W USB-C Bidirecional" },
+                    { label: "Peso", value: "185g Ultraleve" }
+                ]
+            },
+            {
+                id: 8,
+                name: "Galaxy Watch7 LTE 44mm",
+                category: "Wearables",
+                price: 1799.00,
+                oldPrice: 2199.00,
+                discount: 18,
+                rating: 4.7,
+                reviews: 112,
+                icon: "ph-watch",
+                accent: "from-cyan-500 to-indigo-600",
+                colors: [
+                    { name: "Prata Safira", hex: "#94A3B8" },
+                    { name: "Verde Floresta", hex: "#1E3A2F" }
+                ],
+                description: "Monitoramento avançado de sono e frequência cardíaca com Sensor BioActive de última geração e processador de 3nm.",
+                specs: [
+                    { label: "Vidro", value: "Cristal de Safira" },
+                    { label: "Conectividade", value: "4G LTE + Bluetooth" },
+                    { label: "GPS", value: "Dupla Frequência L1+L5" },
+                    { label: "Proteção", value: "5ATM + IP68" }
+                ]
+            }
+        ];
+
+        const CATEGORIES = ["Todos", "Smartphones", "Áudio", "Wearables", "Acessórios"];
+
+        // 2. ESTADO GLOBAL DO APLICATIVO
+        let state = {
+            currentTab: 'home',
+            selectedCategory: 'Todos',
+            searchQuery: '',
+            cart: [
+                // Inicia com 1 item para facilitar testes rápidos, mas totalmente editável
+                {
+                    productId: 4,
+                    color: "Azul Nexum",
+                    quantity: 1
+                }
+            ],
+            shippingCost: 0,
+            shippingLabel: "Grátis (Expresso Nexum)",
+            couponApplied: false,
+            couponCode: "",
+            selectedPayment: 'pix',
+            modalProduct: null,
+            modalSelectedColor: '',
+            orders: [
+                {
+                    id: "NX-84920",
+                    date: "02/12/2026",
+                    status: "Entregue",
+                    paymentMethod: "PIX",
+                    total: 1649.00,
+                    tracking: "BR948271625NX",
+                    items: [
+                        { name: "AirPods Pro (2ª Geração) USB-C", color: "Branco Gloss", quantity: 1, price: 1649.00 }
+                    ]
+                }
+            ]
+        };
+
+        // 3. FORMATAÇÃO DE MOEDA BRASILEIRA
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // 4. SISTEMA DE NOTIFICAÇÕES TOAST (SEM ALERT)
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const colors = {
+                success: 'border-emerald-400/40 bg-nexum-surface/95 text-emerald-300',
+                info: 'border-sky-400/40 bg-nexum-surface/95 text-sky-300',
+                error: 'border-rose-400/40 bg-nexum-surface/95 text-rose-300'
+            };
+
+            const icons = {
+                success: 'ph-fill ph-check-circle text-emerald-400',
+                info: 'ph-fill ph-info text-sky-400',
+                error: 'ph-fill ph-warning-circle text-rose-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-xs font-semibold transition-all duration-300 transform translate-y-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <i class="${icons[type] || icons.info} text-lg shrink-0"></i>
+                <span class="flex-1 text-white">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // 5. NAVEGAÇÃO ENTRE ABAS (ESTILO APP NATIVO)
+        function switchTab(tabName) {
+            state.currentTab = tabName;
+
+            const sections = ['home', 'cart', 'checkout', 'confirmation', 'orders'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`tab-${sec}`);
+                if (el) {
+                    if (sec === tabName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Atualizar ícones da barra inferior
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('text-nexum-electric');
+                btn.classList.add('text-slate-400');
+            });
+
+            const activeNavMap = {
+                home: 'nav-btn-home',
+                cart: 'nav-btn-cart',
+                checkout: 'nav-btn-cart',
+                confirmation: 'nav-btn-orders',
+                orders: 'nav-btn-orders'
+            };
+
+            const activeBtn = document.getElementById(activeNavMap[tabName]);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-nexum-electric');
+            }
+
+            // Atualizar views específicas
+            if (tabName === 'cart') renderCart();
+            if (tabName === 'orders') renderOrders();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function focusSearch() {
+            switchTab('home');
+            setTimeout(() => {
+                document.getElementById('search-input').focus();
+            }, 150);
+        }
+
+        // 6. RENDERIZAÇÃO DO CATÁLOGO E FILTROS
+        function renderCategories() {
+            const container = document.getElementById('category-pills');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                return `
+                    <button
+                        onclick="selectCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition active:scale-95 ${
+                            isActive
+                            ? 'bg-gradient-to-r from-nexum-royal to-sky-500 text-white shadow-md shadow-blue-600/30'
+                            : 'glass text-slate-300 hover:text-white'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(category) {
+            state.selectedCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(query) {
+            state.searchQuery = query.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (state.searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderProducts();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            handleSearch('');
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'Todos';
+            clearSearch();
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-search-state');
+            const countLabel = document.getElementById('products-count-label');
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = state.selectedCategory === 'Todos' || p.category === state.selectedCategory;
+                const matchSearch = p.name.toLowerCase().includes(state.searchQuery) ||
+                                    p.category.toLowerCase().includes(state.searchQuery) ||
+                                    p.description.toLowerCase().includes(state.searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'produto' : 'produtos'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <article class="glass rounded-2xl p-3 flex flex-col justify-between group hover:border-sky-400/40 transition relative overflow-hidden">
+                    <!-- Selo de Desconto -->
+                    <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-lg bg-nexum-electric text-nexum-navy text-[10px] font-extrabold">
+                        -${product.discount}%
+                    </span>
+
+                    <!-- Área Clicável para Detalhes -->
+                    <div onclick="openProductModal(${product.id})" class="cursor-pointer">
+                        <!-- Visual/Ilustração Elegante do Produto -->
+                        <div class="h-28 rounded-xl bg-gradient-to-b from-nexum-card to-nexum-navy/90 flex items-center justify-center mb-2.5 relative overflow-hidden border border-white/5">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr ${product.accent} opacity-20 blur-lg absolute"></div>
+                            <i class="ph-duotone ${product.icon} text-5xl text-sky-300 group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+
+                        <!-- Avaliação e Categoria -->
+                        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+                            <span>${product.category}</span>
+                            <span class="flex items-center gap-0.5 text-amber-400 font-semibold">
+                                <i class="ph-fill ph-star"></i> ${product.rating}
+                            </span>
+                        </div>
+
+                        <!-- Nome -->
+                        <h4 class="text-xs font-bold text-white leading-snug line-clamp-2 min-h-[2.2rem]">
+                            ${product.name}
+                        </h4>
+                    </div>
+
+                    <!-- Preço e Botão Carrinho -->
+                    <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-end justify-between gap-1">
+                        <div>
+                            <p class="text-[10px] text-slate-500 line-through">${formatBRL(product.oldPrice)}</p>
+                            <p class="text-sm font-extrabold text-nexum-electric leading-tight">${formatBRL(product.price)}</p>
+                        </div>
+                        <button
+                            onclick="addToCart(${product.id}, '${product.colors[0].name}')"
+                            class="w-9 h-9 rounded-xl bg-nexum-royal hover:bg-sky-500 text-white flex items-center justify-center shadow-md shadow-blue-600/20 active:scale-90 transition shrink-0"
+                            aria-label="Adicionar ${product.name} ao carrinho"
+                        >
+                            <i class="ph-bold ph-plus text-base"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 7. MODAL DE DETALHES DO PRODUTO
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            state.modalProduct = product;
+            state.modalSelectedColor = product.colors[0].name;
+
+            document.getElementById('modal-category-badge').textContent = product.category;
+            document.getElementById('modal-rating').textContent = product.rating;
+            document.getElementById('modal-reviews').textContent = `(${product.reviews} avaliações verificadas)`;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatBRL(product.price);
+            document.getElementById('modal-old-price').textContent = formatBRL(product.oldPrice);
+            document.getElementById('modal-description').textContent = product.description;
+
+            document.getElementById('modal-product-visual').innerHTML = `
+                <div class="w-32 h-32 rounded-full bg-gradient-to-tr ${product.accent} opacity-25 blur-2xl absolute"></div>
+                <i class="ph-duotone ${product.icon} text-7xl text-sky-300 relative z-10"></i>
+            `;
+
+            // Renderizar Especificações
+            document.getElementById('modal-specs-list').innerHTML = product.specs.map(spec => `
+                <li class="bg-nexum-navy/80 border border-slate-800 rounded-xl p-2">
+                    <span class="block text-[10px] text-slate-400">${spec.label}</span>
+                    <span class="text-[11px] font-semibold text-white">${spec.value}</span>
+                </li>
+            `).join('');
+
+            renderModalVariants();
+
+            const addBtn = document.getElementById('modal-add-cart-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id, state.modalSelectedColor);
+                closeProductModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function renderModalVariants() {
+            const product = state.modalProduct;
+            document.getElementById('selected-color-label').textContent = state.modalSelectedColor;
+
+            document.getElementById('modal-variants-container').innerHTML = product.colors.map(c => {
+                const active = c.name === state.modalSelectedColor;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectModalColor('${c.name}')"
+                        class="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition ${
+                            active
+                            ? 'border-nexum-electric bg-sky-500/15 text-white'
+                            : 'border-slate-700 bg-nexum-navy/70 text-slate-300'
+                        }"
+                    >
+                        <span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background-color: ${c.hex};"></span>
+                        <span>${c.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectModalColor(colorName) {
+            state.modalSelectedColor = colorName;
+            renderModalVariants();
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // 8. GERENCIAMENTO DO CARRINHO DE COMPRAS
+        function addToCart(productId, color) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = state.cart.find(item => item.productId === productId && item.color === color);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                state.cart.push({ productId, color, quantity: 1 });
+            }
+
+            updateCartBadges();
+            showNotification(`${product.name} adicionado ao carrinho!`, 'success');
+        }
+
+        function updateCartQuantity(index, delta) {
+            const item = state.cart[index];
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                state.cart.splice(index, 1);
+            }
+
+            updateCartBadges();
+            renderCart();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            updateCartBadges();
+            renderCart();
+            showNotification('Item removido do carrinho.', 'info');
+        }
+
+        function clearCart() {
+            state.cart = [];
+            state.couponApplied = false;
+            updateCartBadges();
+            renderCart();
+        }
+
+        function updateCartBadges() {
+            const totalQty = state.cart.reduce((acc, item) => acc + item.quantity, 0);
+            const badges = [
+                document.getElementById('header-cart-badge'),
+                document.getElementById('nav-cart-badge')
+            ];
+
+            badges.forEach(badge => {
+                if (totalQty > 0) {
+                    badge.textContent = totalQty;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            });
+        }
+
+        function calculateCartTotals() {
+            const subtotal = state.cart.reduce((sum, item) => {
+                const product = PRODUCTS.find(p => p.id === item.productId);
+                return sum + (product ? product.price * item.quantity : 0);
+            }, 0);
+
+            const discount = state.couponApplied ? subtotal * 0.10 : 0;
+            const total = Math.max(0, subtotal - discount + state.shippingCost);
+
+            return { subtotal, discount, shipping: state.shippingCost, total };
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const emptyState = document.getElementById('empty-cart-state');
+            const summarySection = document.getElementById('cart-summary-section');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            const subtitle = document.getElementById('cart-subtitle');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                summarySection.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                subtitle.textContent = 'Nenhum item selecionado';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            summarySection.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            const totalItems = state.cart.reduce((acc, i) => acc + i.quantity, 0);
+            subtitle.textContent = `${totalItems} ${totalItems === 1 ? 'item selecionado' : 'itens selecionados'}`;
+
+            container.innerHTML = state.cart.map((item, idx) => {
+                const product = PRODUCTS.find(p => p.id === item.productId);
+                return `
+                    <div class="glass rounded-2xl p-3 flex items-center gap-3">
+                        <div class="w-16 h-16 rounded-xl bg-nexum-navy flex items-center justify-center shrink-0 border border-sky-400/15">
+                            <i class="ph-duotone ${product.icon} text-3xl text-nexum-electric"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="text-xs font-bold text-white truncate">${product.name}</h4>
+                                <button onclick="removeCartItem(${idx})" class="text-slate-500 hover:text-rose-400 p-0.5">
+                                    <i class="ph ph-trash text-sm"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Cor: ${item.color}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-xs font-extrabold text-nexum-electric">${formatBRL(product.price * item.quantity)}</span>
+                                <div class="flex items-center gap-2 bg-nexum-navy/90 border border-slate-700 rounded-lg px-2 py-1">
+                                    <button onclick="updateCartQuantity(${idx}, -1)" class="text-slate-300 hover:text-white text-xs font-bold px-1">-</button>
+                                    <span class="text-xs font-bold text-white min-w-[14px] text-center">${item.quantity}</span>
+                                    <button onclick="updateCartQuantity(${idx}, 1)" class="text-nexum-electric hover:text-white text-xs font-bold px-1">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateSummaryDisplay();
+        }
+
+        function updateSummaryDisplay() {
+            const { subtotal, discount, shipping, total } = calculateCartTotals();
+
+            document.getElementById('summary-subtotal').textContent = formatBRL(subtotal);
+            document.getElementById('summary-shipping').textContent = shipping === 0 ? 'Grátis' : formatBRL(shipping);
+            document.getElementById('summary-total').textContent = formatBRL(total);
+
+            const discountRow = document.getElementById('summary-discount-row');
+            if (state.couponApplied) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('summary-discount').textContent = `- ${formatBRL(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+        }
+
+        // 9. FRETE E CUPOM DE DESCONTO
+        function maskCEP(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 5) v = v.replace(/^(\d{5})(\d)/, '$1-$2');
+            input.value = v;
+        }
+
+        function calculateShipping() {
+            const cep = document.getElementById('cep-input').value;
+            if (cep.length < 9) {
+                showNotification('Digite um CEP válido com 8 dígitos.', 'error');
+                return;
+            }
+
+            const optionsDiv = document.getElementById('shipping-options');
+            optionsDiv.classList.remove('hidden');
+            optionsDiv.innerHTML = `
+                <label onclick="selectShipping(0, 'Expresso Nexum (1-2 dias úteis)')" class="flex items-center justify-between p-2 rounded-xl bg-sky-500/10 border border-nexum-electric/40 cursor-pointer text-xs">
+                    <span class="flex items-center gap-2 text-white font-medium">
+                        <input type="radio" name="ship" checked class="accent-sky-400"> Expresso Nexum (1-2 dias)
+                    </span>
+                    <span class="text-emerald-400 font-bold">Grátis</span>
+                </label>
+                <label onclick="selectShipping(29.90, 'Nexum Turbo Mesmo Dia')" class="flex items-center justify-between p-2 rounded-xl bg-nexum-navy/70 border border-slate-700 cursor-pointer text-xs">
+                    <span class="flex items-center gap-2 text-slate-300 font-medium">
+                        <input type="radio" name="ship" class="accent-sky-400"> Nexum Turbo (Hoje até 21h)
+                    </span>
+                    <span class="text-white font-bold">R$ 29,90</span>
+                </label>
+            `;
+            showNotification('Opções de entrega atualizadas!', 'info');
+        }
+
+        function selectShipping(cost, label) {
+            state.shippingCost = cost;
+            state.shippingLabel = label;
+            updateSummaryDisplay();
+        }
+
+        function applyCoupon() {
+            const input = document.getElementById('coupon-input');
+            const feedback = document.getElementById('coupon-feedback');
+            const code = input.value.trim().toUpperCase();
+
+            if (code === 'NEXUM10') {
+                state.couponApplied = true;
+                state.couponCode = code;
+                feedback.textContent = 'Cupom NEXUM10 aplicado! Você ganhou 10% de desconto.';
+                feedback.className = 'text-[11px] font-medium text-emerald-400';
+                feedback.classList.remove('hidden');
+                updateSummaryDisplay();
+                showNotification('Desconto de 10% aplicado com sucesso!', 'success');
+            } else {
+                state.couponApplied = false;
+                feedback.textContent = 'Cupom inválido. Tente usar: NEXUM10';
+                feedback.className = 'text-[11px] font-medium text-rose-400';
+                feedback.classList.remove('hidden');
+                updateSummaryDisplay();
+            }
+        }
+
+        function applyPromoShortcut() {
+            // Copia o cupom usando execCommand conforme diretriz de compatibilidade
+            const tempInput = document.createElement('input');
+            tempInput.value = 'NEXUM10';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            document.getElementById('coupon-input').value = 'NEXUM10';
+            showNotification('Cupom NEXUM10 copiado para a área de transferência!', 'success');
+        }
+
+        // 10. FLUXO DE CHECKOUT E PAGAMENTO INTEGRADO
+        function openCheckout() {
+            const { total } = calculateCartTotals();
+            document.getElementById('checkout-final-total').textContent = formatBRL(total);
+            switchTab('checkout');
+        }
+
+        function selectPaymentMethod(method) {
+            state.selectedPayment = method;
+
+            // Atualizar botões
+            ['pix', 'card', 'boleto'].forEach(m => {
+                const btn = document.getElementById(`pay-btn-${m}`);
+                const panel = document.getElementById(`payment-panel-${m}`);
+
+                if (m === method) {
+                    btn.className = 'pay-method-btn p-2.5 rounded-xl border border-nexum-electric bg-sky-500/15 text-white flex flex-col items-center gap-1 transition';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'pay-method-btn p-2.5 rounded-xl border border-slate-700 bg-nexum-navy/60 text-slate-400 flex flex-col items-center gap-1 transition';
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function copyPixCode() {
+            const pixInput = document.getElementById('pix-code-text');
+            pixInput.select();
+            pixInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+
+            const btn = document.getElementById('copy-pix-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="ph-bold ph-check"></i><span>Copiado!</span>`;
+            btn.classList.remove('bg-nexum-electric', 'text-nexum-navy');
+            btn.classList.add('bg-emerald-400', 'text-nexum-navy');
+
+            showNotification('Código PIX Copia e Cola copiado!', 'success');
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.add('bg-nexum-electric', 'text-nexum-navy');
+                btn.classList.remove('bg-emerald-400');
+            }, 2500);
+        }
+
+        function updateCardPreview() {
+            const numInput = document.getElementById('card-number-input');
+            let raw = numInput.value.replace(/\D/g, '').substring(0, 16);
+            let formatted = raw.replace(/(\d{4})(?=\d)/g, '$1 ');
+            numInput.value = formatted;
+
+            document.getElementById('card-preview-number').textContent = formatted || '•••• •••• •••• ••••';
+
+            const holder = document.getElementById('card-holder-input').value.trim();
+            document.getElementById('card-preview-name').textContent = holder ? holder.toUpperCase() : 'TITULAR DO CARTÃO';
+
+            const expInput = document.getElementById('card-expiry-input');
+            let expRaw = expInput.value.replace(/\D/g, '').substring(0, 4);
+            if (expRaw.length > 2) expRaw = expRaw.replace(/^(\d{2})(\d)/, '$1/$2');
+            expInput.value = expRaw;
+            document.getElementById('card-preview-expiry').textContent = expRaw || 'MM/AA';
+        }
+
+        function processOrder() {
+            const name = document.getElementById('checkout-name').value.trim();
+            const street = document.getElementById('checkout-street').value.trim();
+
+            if (!name || !street) {
+                showNotification('Preencha o nome e o endereço de entrega.', 'error');
+                return;
+            }
+
+            if (state.selectedPayment === 'card') {
+                const cardNum = document.getElementById('card-number-input').value.replace(/\s/g, '');
+                if (cardNum.length < 13) {
+                    showNotification('Insira um número de cartão de crédito válido.', 'error');
+                    return;
+                }
+            }
+
+            const btn = document.getElementById('confirm-order-btn');
+            const oldHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-lg"></i><span>Processando Pagamento...</span>`;
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = oldHTML;
+
+                const { total } = calculateCartTotals();
+                const orderNumber = 'NX-' + Math.floor(10000 + Math.random() * 90000);
+                const trackingCode = 'BR' + Math.floor(100000000 + Math.random() * 900000000) + 'NX';
+                const today = new Date().toLocaleDateString('pt-BR');
+
+                const paymentNames = {
+                    pix: 'PIX Instantâneo',
+                    card: `Cartão de Crédito (${document.getElementById('card-installments').value}x)`,
+                    boleto: 'Boleto Bancário'
+                };
+
+                const orderItems = state.cart.map(item => {
+                    const p = PRODUCTS.find(prod => prod.id === item.productId);
+                    return {
+                        name: p.name,
+                        color: item.color,
+                        quantity: item.quantity,
+                        price: p.price
+                    };
+                });
+
+                const newOrder = {
+                    id: orderNumber,
+                    date: today,
+                    status: state.selectedPayment === 'boleto' ? 'Aguardando Compensação' : 'Pagamento Aprovado',
+                    paymentMethod: paymentNames[state.selectedPayment],
+                    total: total,
+                    tracking: trackingCode,
+                    address: `${street} - ${document.getElementById('checkout-city').value}`,
+                    items: orderItems
+                };
+
+                state.orders.unshift(newOrder);
+
+                // Preencher tela de confirmação
+                document.getElementById('confirmation-details-card').innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-700/70 pb-2.5">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase">Número do Pedido</span>
+                            <p class="text-sm font-extrabold text-white">#${newOrder.id}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-slate-400 uppercase">Código de Rastreio</span>
+                            <p class="text-xs font-mono font-bold text-nexum-electric">${newOrder.tracking}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-1 text-xs">
+                        <p class="text-slate-400">Pagamento: <strong class="text-white">${newOrder.paymentMethod}</strong></p>
+                        <p class="text-slate-400">Entrega: <strong class="text-white">${newOrder.address}</strong></p>
+                        <p class="text-slate-400">Total Pago: <strong class="text-emerald-400">${formatBRL(newOrder.total)}</strong></p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-700/70 space-y-1.5">
+                        <span class="text-[10px] uppercase font-bold text-slate-400">Resumo dos Itens</span>
+                        ${newOrder.items.map(i => `
+                            <div class="flex justify-between text-xs text-slate-200">
+                                <span>${i.quantity}x ${i.name} (${i.color})</span>
+                                <span class="font-semibold">${formatBRL(i.price * i.quantity)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                // Limpar carrinho após compra concluída
+                state.cart = [];
+                state.couponApplied = false;
+                updateCartBadges();
+
+                switchTab('confirmation');
+            }, 1100);
+        }
+
+        // 11. RENDERIZAÇÃO DO HISTÓRICO DE PEDIDOS
+        function renderOrders() {
+            const container = document.getElementById('orders-list-container');
+            const badge = document.getElementById('orders-count-badge');
+
+            badge.textContent = `${state.orders.length} ${state.orders.length === 1 ? 'pedido' : 'pedidos'}`;
+
+            container.innerHTML = state.orders.map(order => {
+                const isDelivered = order.status === 'Entregue';
+                const statusClass = isDelivered
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                    : 'bg-sky-500/15 text-nexum-electric border-sky-500/30';
+
+                return `
+                    <div class="glass rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-extrabold text-white">Pedido #${order.id}</span>
+                                <span class="text-[11px] text-slate-400 ml-2">${order.date}</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${statusClass}">
+                                ${order.status}
+                            </span>
+                        </div>
+
+                        <div class="space-y-1.5 border-y border-slate-800 py-2.5">
+                            ${order.items.map(item => `
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-300 truncate pr-2">${item.quantity}x ${item.name}</span>
+                                    <span class="text-slate-200 font-semibold shrink-0">${formatBRL(item.price * item.quantity)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block">Rastreio Oficial</span>
+                                <span class="font-mono text-nexum-electric font-semibold">${order.tracking}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] text-slate-400 block">${order.paymentMethod}</span>
+                                <span class="text-sm font-extrabold text-white">${formatBRL(order.total)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // INICIALIZAÇÃO DO APLICATIVO
+        window.onload = function () {
+            renderCategories();
+            renderProducts();
+            updateCartBadges();
+        };
+    </script>
+</body>
+</html>
+```
